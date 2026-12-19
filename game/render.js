@@ -63,9 +63,13 @@ function drawChase(c, s, opts = {}) {
   thermal(c, 306, 206, 566, 88, 'THERMAL +260 FT');
   motorglider(c, 306, 262, 172, { color: '#E8A812', bank: 0.22, pilot: false }); // Old Bram, sharing it
   stork(c, 150, 238, 0.9, 1.2); stork(c, 352, 206, 0.75, 3.4, -1); stork(c, 1080, 210, 0.85, 2.2, -1);
-  sinkColumn(c, 1148, 196, 606, 58);
-  chip(c, 1006, 164, 250, 32, 'rgba(70,50,55,0.95)', 'SINK -320 FPM x 12 S', 16.5, '#FFFFFF');
-  chip(c, 1022, 200, 218, 32, PAL.red, '= -64 FT AT THE GATE', 16.5, '#FFFFFF');
+  if (crossing(s).sinkFpm > 0) {
+    sinkColumn(c, 1148, 196, 606, 58);
+    chip(c, 1006, 164, 250, 32, 'rgba(70,50,55,0.95)', 'SINK -320 FPM x 12 S', 16.5, '#FFFFFF');
+    chip(c, 1022, 200, 218, 32, PAL.red, '= -64 FT AT THE GATE', 16.5, '#FFFFFF');
+  } else {
+    thermal(c, 1148, 220, 560, 64, 'CLEAR AIR');
+  }
   const ring = variant === 'c' ? { x: 872, y: 368, r: 142 } : RING_POS;
   ringGate(c, ring.x, ring.y, ring.r, crossing(s).ringMult);
   planeShadow(c, 540, 592, 540);
@@ -238,7 +242,7 @@ export function drawFrame(c, name, state, variant = 'a') {
   else drawChase(c, state, { variant });
 }
 function overlayPanel(c, title, lines, accent = PAL.teal) {
-  c.fillStyle = 'rgba(14,40,46,0.45)'; c.fillRect(0, 108, W, 540);
+  c.fillStyle = 'rgba(14,40,46,0.45)'; c.fillRect(0, 108, W, 652);
   c.fillStyle = 'rgba(255,253,246,0.98)'; rr(c, 290, 196, 700, 330, 22); c.fill();
   c.strokeStyle = accent; c.lineWidth = 4; rr(c, 290, 196, 700, 330, 22); c.stroke();
   txt(c, title, 640, 248, 36, accent, 900, 'center');

@@ -32,7 +32,7 @@ export function thermalGain(s) {
   return GLIDERS[0].thermalGain + (has(s, 'Longer Wingtips') ? 40 : 0) + (has(s, 'Brass Vario') ? 20 : 0);
 }
 export function sinkForecast(s) { // The Sink, priced on its own column: -320 FPM x 12 S = -64 FT
-  const fpm = crossing(s).sinkFpm || SINK.fpm;
+  const fpm = crossing(s).sinkFpm; // 0 on the early crossings: clear air, no toll
   return { fpm, seconds: SINK.seconds, tollFt: Math.round(fpm * SINK.seconds / 60) };
 }
 // The priced decision: three ways to trade height, each winning in some state.

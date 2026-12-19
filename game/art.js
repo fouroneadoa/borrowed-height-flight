@@ -103,7 +103,7 @@ export function thermal(c, x, topY, bottomY, radius, label) {
   c.save();
   for (let i = 0; i < 5; i++) { // rising spiral ribbons, wider as they climb
     const t = i / 4, y = bottomY - (bottomY - topY) * t, rx = radius * (0.45 + 0.75 * t);
-    c.strokeStyle = 'rgba(255,255,255,' + (0.35 + 0.5 * t) + ')'; c.lineWidth = 5 - t * 2;
+    c.strokeStyle = 'rgba(255,255,255,' + (0.55 + 0.45 * t) + ')'; c.lineWidth = 7 - t * 2.5;
     c.beginPath(); c.ellipse(x + Math.sin(t * 9) * 16, y, rx, rx * 0.24, -0.12, 0.3, Math.PI * 1.75); c.stroke();
     c.strokeStyle = 'rgba(46,196,182,' + (0.25 + 0.4 * t) + ')';
     c.beginPath(); c.ellipse(x + Math.cos(t * 9) * 16, y - 14, rx * 0.8, rx * 0.19, -0.12, Math.PI * 0.9, Math.PI * 2.2); c.stroke();
@@ -240,7 +240,7 @@ export function motorglider(c, x, y, w, opts = {}) {
     c.fillStyle = PAL.indigo; c.beginPath(); c.ellipse(40, -38, 34, 26, 0.2, 0, 7); c.fill();
     c.fillStyle = '#F2C49B'; c.beginPath(); c.arc(54, -70, 23, 0, 7); c.fill();
     c.fillStyle = '#2B2118'; c.beginPath(); c.arc(46, -80, 22, Math.PI * 0.85, Math.PI * 2.05); c.fill();
-    c.fillStyle = PAL.red; c.beginPath(); c.arc(36, -58, 10, 0, 7); c.fill(); // scarf knot
+    c.fillStyle = PAL.red; c.beginPath(); c.arc(30, -50, 9, 0, 7); c.fill(); // scarf knot
     c.fillStyle = PAL.ink; c.beginPath(); c.arc(66, -70, 3.4, 0, 7); c.fill();
     c.strokeStyle = '#8A4B2A'; c.lineWidth = 3;
     c.beginPath(); c.arc(64, -60, 8, 0.2, 1.6); c.stroke();
